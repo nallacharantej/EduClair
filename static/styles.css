@@ -1,0 +1,290 @@
+/* GYT Geo 80 — GOAT CSS v1
+   Modern, responsive, minimal setup.
+   Author: ChatGPT (style = GOAT)
+*/
+
+/* -------------------------
+   DESIGN TOKENS
+   ------------------------- */
+:root{
+  --bg: #0f1724;            /* base dark-ish background for dark mode fallback */
+  --surface: #0b1220;
+  --muted: #98a0b3;
+  --text: #0b1220;
+  --accent: linear-gradient(135deg,#7c5cff 0%,#52e5ff 100%);
+  --accent-color: #7c5cff;
+  --glass: rgba(255,255,255,0.06);
+  --radius: 14px;
+  --card-radius: 16px;
+  --shadow-1: 0 6px 18px rgba(12,15,25,0.65);
+  --shadow-2: 0 10px 30px rgba(11,12,20,0.6);
+  --max-width: 1200px;
+
+  /* spacing scale */
+  --sp-xs: 6px;  --sp-sm: 10px; --sp-md: 18px; --sp-lg: 28px; --sp-xl: 48px;
+
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* light theme overrides */
+:root.light {
+  --bg: #f6f8fb;
+  --surface: #ffffff;
+  --muted: #6b7280;
+  --text: #061022;
+  --glass: rgba(6,16,34,0.03);
+  --shadow-1: 0 6px 18px rgba(10,14,30,0.08);
+  --shadow-2: 0 10px 30px rgba(10,14,30,0.08);
+}
+
+/* dark mode class on html */
+:root.dark {
+  --bg: linear-gradient(180deg,#02040a 0%, #071022 100%);
+  --surface: rgba(255,255,255,0.03);
+  --muted: #9aa6bd;
+  --text: #e6eef8;
+  --glass: rgba(255,255,255,0.03);
+  --shadow-1: 0 8px 28px rgba(2,6,15,0.75);
+  --shadow-2: 0 16px 50px rgba(2,6,15,0.75);
+}
+
+/* -------------------------
+   BASE
+   ------------------------- */
+*{box-sizing:border-box}
+html,body{height:100%}
+body{
+  margin:0;
+  min-height:100%;
+  font-family: "Inter", ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;
+  background: var(--bg);
+  color: var(--text);
+  line-height:1.45;
+  -webkit-font-smoothing:antialiased;
+  -moz-osx-font-smoothing:grayscale;
+  font-size:16px;
+  letter-spacing: -0.01em;
+}
+
+/* container center */
+.container{
+  width:100%;
+  max-width:var(--max-width);
+  margin:0 auto;
+  padding:0 calc(var(--sp-lg));
+}
+
+/* utility */
+.muted{ color: var(--muted); }
+.small{ font-size: .92rem; }
+.kicker{ text-transform:uppercase; letter-spacing:0.18em; font-weight:700; font-size:.7rem; color:var(--muted) }
+
+/* -------------------------
+   NAV
+   ------------------------- */
+.nav{
+  position:sticky; top:0; z-index:60;
+  backdrop-filter: blur(6px);
+  background: linear-gradient(180deg, rgba(255,255,255,0.02), transparent);
+  border-bottom: 1px solid rgba(255,255,255,0.02);
+  padding: calc(var(--sp-sm)) 0;
+  box-shadow: var(--shadow-1);
+}
+.nav-inner{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap: var(--sp-md);
+}
+.brand{
+  font-weight:800;
+  font-size:1.05rem;
+  letter-spacing:0.06em;
+  background: var(--accent);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+.nav-links{ display:flex; gap: var(--sp-sm); align-items:center }
+.nav-link{
+  color:var(--muted);
+  text-decoration:none;
+  padding:8px 12px;
+  border-radius:10px;
+  transition: all .18s ease;
+  font-weight:600;
+}
+.nav-link:hover{ color:var(--accent-color); transform:translateY(-2px) }
+
+/* nav actions */
+.nav-actions{ display:flex; gap:10px; align-items:center }
+
+/* -------------------------
+   HERO
+   ------------------------- */
+.hero{ display:flex; flex-direction:column; gap:12px; padding:36px; align-items:flex-start; justify-content:center }
+.hero-card{
+  margin: calc(var(--sp-lg)) 0;
+  background: linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));
+  border-radius: var(--card-radius);
+  padding: clamp(20px, 4vw, 48px);
+  box-shadow: var(--shadow-2);
+  border: 1px solid var(--glass);
+}
+.hero h1{
+  margin:0;
+  font-size: clamp(1.6rem, 3.8vw, 2.6rem);
+  line-height:1.02;
+  font-weight:800;
+  letter-spacing:-0.02em;
+  background: var(--accent);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+.controls{ display:flex; gap:12px; margin-top:8px }
+
+/* -------------------------
+   CARDS + GRID
+   ------------------------- */
+.card{
+  background: var(--surface);
+  border-radius: var(--radius);
+  padding:18px;
+  border: 1px solid var(--glass);
+  box-shadow: var(--shadow-1);
+  transition: transform .22s cubic-bezier(.16,.8,.24,1), box-shadow .22s;
+}
+.card:hover{ transform: translateY(-8px); box-shadow: 0 20px 40px rgba(2,6,20,0.5) }
+
+.grid{ display:grid; gap:18px; margin: calc(var(--sp-lg)) 0; }
+.grid-2{ grid-template-columns: repeat(2,1fr) }
+.grid-3{ grid-template-columns: repeat(3,1fr) }
+@media (max-width:1000px){ .grid-3, .grid-2{ grid-template-columns: repeat(2,1fr) } }
+@media (max-width:680px){ .grid-3, .grid-2{ grid-template-columns: 1fr } }
+
+/* -------------------------
+   BUTTONS
+   ------------------------- */
+.btn{
+  display:inline-flex; align-items:center; gap:10px; justify-content:center;
+  padding:10px 16px;
+  font-weight:700;
+  border-radius: 12px;
+  cursor:pointer;
+  border:0;
+  transition: transform .14s ease, box-shadow .14s ease, opacity .12s;
+  box-shadow: 0 8px 22px rgba(17,24,39,0.18);
+  font-size: .95rem;
+}
+.btn:active{ transform: translateY(1px) }
+.btn:disabled{ opacity:.5; cursor:not-allowed }
+
+.btn.primary{
+  background: var(--accent-color);
+  background-image: var(--accent);
+  color: #fff;
+  padding:12px 18px;
+}
+.btn.outline{
+  background: transparent;
+  border: 1px solid rgba(255,255,255,0.06);
+  color: var(--text);
+}
+.btn.ghost{
+  background: transparent;
+  color: var(--muted);
+  padding:8px 10px;
+}
+
+/* small icon style */
+.icon-btn{ padding:8px; border-radius:10px; display:inline-grid; place-items:center; }
+
+/* -------------------------
+   FORMS
+   ------------------------- */
+.input, .textarea, select{
+  width:100%;
+  padding:12px 14px;
+  border-radius: 10px;
+  border: 1px solid rgba(255,255,255,0.04);
+  background: rgba(255,255,255,0.02);
+  outline:none;
+  color:var(--text);
+  font-weight:600;
+  transition: box-shadow .12s, transform .12s;
+}
+.input:focus, .textarea:focus, select:focus{
+  box-shadow: 0 8px 24px rgba(124,92,255,0.14);
+  transform: translateY(-2px);
+}
+
+/* -------------------------
+   LINKS + MICRO
+   ------------------------- */
+.link{ color:var(--accent-color); text-decoration:none; font-weight:700 }
+.link:hover{ text-decoration:underline; transform:translateX(3px) }
+
+.mono{ font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, "Roboto Mono", monospace; font-weight:600; }
+
+/* -------------------------
+   FOOTER
+   ------------------------- */
+.footer{
+  padding:28px 0;
+  margin-top: calc(var(--sp-lg));
+  color: var(--muted);
+  font-size:.95rem;
+  border-top:1px solid rgba(255,255,255,0.02);
+  background: linear-gradient(180deg, transparent, rgba(255,255,255,0.01));
+}
+
+/* -------------------------
+   UTILITIES
+   ------------------------- */
+.row{ display:flex; gap:12px; align-items:center }
+.center{ display:grid; place-items:center }
+.pulse{ animation:pulse 3s infinite }
+@keyframes pulse{ 0%{ transform:translateY(0)} 50%{ transform:translateY(-6px)} 100%{ transform:translateY(0)} }
+
+/* responsive helpers */
+@media (max-width:900px){ .nav-links{ display:none } }
+
+/* small helpers for text */
+.lead{ font-size:1.05rem; color:var(--muted); margin-top:6px }
+
+/* subtle divider */
+.hr{ height:1px; background: linear-gradient(90deg, transparent, rgba(255,255,255,0.03), transparent); margin:18px 0; border-radius:2px }
+
+/* -------------------------
+   ACCESSIBILITY (focus)
+   ------------------------- */
+:focus{ outline: 3px solid rgba(124,92,255,0.14); outline-offset: 3px; border-radius:8px; }
+
+/* -------------------------
+   SMALL EXTRAS
+   ------------------------- */
+/* chip */
+.chip{
+  display:inline-flex; align-items:center; gap:8px;
+  padding:6px 10px; border-radius:999px; font-weight:700; font-size:.85rem;
+  background: linear-gradient(90deg, rgba(124,92,255,0.12), rgba(82,229,255,0.06));
+  border:1px solid rgba(124,92,255,0.08);
+}
+
+/* nice subtle image cover */
+.cover{
+  width:100%; height:220px; border-radius:12px; object-fit:cover; display:block;
+  background: linear-gradient(135deg, rgba(124,92,255,0.08), rgba(82,229,255,0.04));
+}
+
+/* small badges */
+.badge{
+  padding:6px 8px; border-radius:8px; font-weight:700; font-size:.78rem; display:inline-block;
+  background: rgba(0,0,0,0.08);
+}
+
+/* -------------------------
+   END
+   ------------------------- */

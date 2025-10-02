@@ -1,0 +1,160 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="{{ url_for('static', filename='styles.css') }}">
+  <title>Prediction Results</title>
+  <style>
+    .popup-container {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 100vh;
+      background: linear-gradient(135deg, rgba(124,92,255,0.15), rgba(82,229,255,0.15));
+      padding: 20px;
+    }
+    .popup-card {
+      background: var(--surface);
+      border-radius: var(--card-radius);
+      padding: 30px 24px;
+      max-width: 900px;
+      width: 100%;
+      box-shadow: var(--shadow-2);
+      border: 1px solid var(--glass);
+      overflow-x: auto;
+    }
+    .popup-card h1 {
+      margin-bottom: 12px;
+      font-weight: 800;
+      font-size: 1.6rem;
+      background: var(--accent);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: 10px;
+    }
+    table thead {
+      background: var(--accent);
+      color: #fff;
+    }
+    table th, table td {
+      padding: 10px;
+      text-align: left;
+      font-size: 0.95rem;
+    }
+    table tr:nth-child(even) {
+      background: rgba(255,255,255,0.04);
+    }
+    .btn-back {
+      margin-top: 18px;
+      display: inline-block;
+    }
+    #all-colleges {
+      display: none;
+      margin-top: 20px;
+    }
+    .no-results {
+      margin-top: 20px;
+      padding: 14px;
+      border-radius: 8px;
+      background: rgba(255, 0, 0, 0.08);
+      color: #ff4d4d;
+      font-weight: 600;
+      text-align: center;
+    }
+  </style>
+</head>
+<body class="app">
+
+  <div class="popup-container">
+    <div class="popup-card">
+      <h1>Prediction Results</h1>
+
+      {% if results|length == 0 %}
+        <div class="no-results">
+          ⚠️ No colleges found for your rank, category, branch, or gender.
+          <br> Try adjusting your inputs and search again.
+        </div>
+      {% else %}
+        <p>Here are your top matching colleges for 2026</p>
+
+        <!-- Top 10 Colleges -->
+        <table>
+          <thead>
+            <tr>
+              <th>College</th>
+              <th>Branch</th>
+              <th>Category</th>
+              <th>Gender</th>
+              <th>Predicted Cutoff</th>
+            </tr>
+          </thead>
+          <tbody>
+            {% for row in results|slice(":10") %}
+            <tr>
+              <td>{{ row.College }}</td>
+              <td>{{ row.Branch }}</td>
+              <td>{{ row.Category }}</td>
+              <td>{{ row.Gender }}</td>
+              <td>{{ row.Cutoff_Rank }}</td>
+            </tr>
+            {% endfor %}
+          </tbody>
+        </table>
+
+        <!-- Toggle Button -->
+        <button class="btn outline" onclick="toggleColleges()">Show All Colleges ▼</button>
+
+        <!-- Full Eligible Colleges -->
+        <div id="all-colleges">
+          <h2>All Eligible Colleges</h2>
+          <table>
+            <thead>
+              <tr>
+                <th>College</th>
+                <th>Branch</th>
+                <th>Category</th>
+                <th>Gender</th>
+                <th>Predicted Cutoff</th>
+              </tr>
+            </thead>
+            <tbody>
+              {% for row in results %}
+              <tr>
+                <td>{{ row.College }}</td>
+                <td>{{ row.Branch }}</td>
+                <td>{{ row.Category }}</td>
+                <td>{{ row.Gender }}</td>
+                <td>{{ row.Cutoff_Rank }}</td>
+              </tr>
+              {% endfor %}
+            </tbody>
+          </table>
+        </div>
+      {% endif %}
+
+      <a href="/" class="btn outline btn-back">🔙 Back to Home</a>
+    </div>
+  </div>
+
+  <script>
+    function toggleColleges() {
+      const section = document.getElementById('all-colleges');
+      const btn = event.target;
+      if (section.style.display === 'block') {
+        section.style.display = 'none';
+        btn.textContent = "Show All Colleges ▼";
+      } else {
+        section.style.display = 'block';
+        btn.textContent = "Hide Colleges ▲";
+      }
+    }
+  </script>
+
+</body>
+</html>
